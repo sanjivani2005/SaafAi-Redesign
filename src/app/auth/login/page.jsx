@@ -73,31 +73,27 @@ async function handleSubmit(e) {
   }
 }
 
-  const inputStyles = "w-full rounded-xl border border-slate-200 dark:border-slate-600 pl-11 pr-4 py-3.5 bg-[#F8FAFB] dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-cyan-50 dark:focus:ring-cyan-900/20 focus:border-[#58BECF] transition-all font-bold text-sm shadow-sm";
-  const labelStyles = "text-[10px] font-black uppercase tracking-[0.2em] text-[#007C85] dark:text-[#58BECF] ml-1";
-  const iconStyles = "absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500 group-focus-within:text-[#58BECF] transition-colors";
+  const inputStyles = "w-full rounded-xl border border-border pl-11 pr-4 py-3.5 bg-muted text-foreground placeholder:text-muted-foreground focus:bg-card focus:outline-none focus:ring-4 focus:ring-primary-light/20 focus:border-primary-light transition-all font-bold text-sm shadow-sm dark:bg-muted dark:text-foreground dark:placeholder:text-muted-foreground dark:focus:bg-card";
+  const labelStyles = "text-[10px] font-black uppercase tracking-[0.2em] text-primary-dark dark:text-primary-light ml-1";
+  const iconStyles = "absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary-light transition-colors";
 
   if (!mounted) return null;
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-[#F8FAFB] dark:bg-slate-900 overflow-hidden py-10">
-      {/* Background Ambience */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#E0F7FA]/50 dark:bg-cyan-900/30 blur-[120px] rounded-full -ml-48 -mt-48 pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#E6F7F9]/60 dark:bg-cyan-800/20 blur-[120px] rounded-full -mr-48 -mb-48 pointer-events-none" />
-
+    <div className="relative min-h-screen flex items-center justify-center bg-muted overflow-hidden py-10">
       <AuthCard
         title="SAFAI PORTAL"
         subtitle="Initialize an encrypted session to manage your workspace."
 
         customLogo={
-          <div className="h-16 w-16 rounded-2xl bg-[#E6F7F9] dark:bg-cyan-900/30 border border-[#D1F0F2] dark:border-cyan-800 flex items-center justify-center shadow-sm mx-auto mb-4">
-            <ShieldCheck className="h-9 w-9 text-[#58BECF]" strokeWidth={2} />
+          <div className="h-16 w-16 rounded-2xl bg-[hsl(var(--bg-very-light-cyan))] border border-border flex items-center justify-center shadow-sm mx-auto mb-4">
+            <ShieldCheck className="h-9 w-9 text-primary-light" strokeWidth={2} />
           </div>
         }
         footer={
-          <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
             New administrator?{" "}
-            <Link href="/auth/sign-in" className="text-[#58BECF] font-black hover:text-[#007C85] dark:hover:text-[#58BECF] transition-colors ml-1 uppercase tracking-widest">
+            <Link href="/auth/sign-in" className="text-primary-light font-black hover:text-primary-dark transition-colors ml-1 uppercase tracking-widest">
               Request Portal Access
             </Link>
           </p>

@@ -168,7 +168,7 @@ const ActivityCard = ({ items }) => (
     </div>
     <div className="space-y-3">
       {items.map((item, i) => (
-        <div key={i} className="flex items-start gap-3 bg-gray-50 p-3 rounded-lg">
+        <div key={i} className="flex items-start gap-3 bg-white dark:bg-card p-3 rounded-lg border border-border">
           <span className="w-2 h-2 mt-2 rounded-full bg-[#2DB7C4] flex-shrink-0" />
           <div>
             <p className="text-sm text-gray-800">{item.text}</p>
@@ -210,7 +210,7 @@ const activities = [
 /* ------------------ PAGE ------------------ */
 export default function DashboardPage() {
   return (
-    <div className="min-h-screen p-6 bg-gray-50">
+    <div className="min-h-screen p-6 bg-white dark:bg-background">
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
         <div>

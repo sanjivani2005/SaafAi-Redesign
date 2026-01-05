@@ -71,7 +71,7 @@ export default function UserReviewsPage() {
 
   return (
     /* Changed max-w-5xl to w-full and added standard dashboard padding */
-    <div className="w-full py-8 px-8 bg-[#F8FAFB] min-h-screen text-left">
+    <div className="w-full py-8 px-8 bg-white dark:bg-background min-h-screen text-left">
       <div className="max-w-[1600px] mx-auto"> {/* Optional max-width for ultra-wide monitors to keep content readable */}
 
         <ReviewHeader totalReviews={totalReviews} />

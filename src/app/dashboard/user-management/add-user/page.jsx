@@ -47,7 +47,7 @@ export default function AddUserFullPage() {
 
     return (
         // Changed pt-12 to pt-6 to keep it higher up on the screen
-        <div className="h-screen bg-[#F8FAFB] w-full pt-6 pb-6 px-6 relative overflow-hidden flex flex-col items-center justify-center">
+        <div className="h-screen bg-white dark:bg-background w-full pt-6 pb-6 px-6 relative overflow-hidden flex flex-col items-center justify-center">
 
             {/* Background Decorative Blur */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#E6F7F9] rounded-full blur-[100px] opacity-50 -mr-40 -mt-40 pointer-events-none" />
@@ -88,7 +88,7 @@ export default function AddUserFullPage() {
                         <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 ml-1">
                             <Briefcase size={12} /> Assigned Operations Node
                         </label>
-                        <div className="flex items-center justify-between border border-slate-50 rounded-2xl p-4 bg-[#F8FAFB]/80">
+                        <div className="flex items-center justify-between border border-slate-50 dark:border-border rounded-2xl p-4 bg-white dark:bg-background">
                             <div className="text-left">
                                 <p className="text-[13px] font-black text-[#007C85] uppercase leading-tight">
                                     {formData.company}
@@ -114,7 +114,7 @@ export default function AddUserFullPage() {
                                 value={formData.fullName}
                                 onChange={handleChange}
                                 placeholder="Legal Name"
-                                className="w-full px-5 py-3.5 rounded-xl border border-slate-100 bg-[#F8FAFB] text-sm font-bold text-slate-700 outline-none focus:ring-4 focus:ring-cyan-50 focus:border-[#58BECF] transition-all"
+                                className="w-full px-5 py-3.5 rounded-xl border border-slate-100 dark:border-border bg-white dark:bg-background text-sm font-bold text-slate-700 dark:text-foreground outline-none focus:ring-4 focus:ring-cyan-50 dark:focus:ring-primary/20 focus:border-[#58BECF] dark:focus:border-primary transition-all"
                                 required
                             />
                         </div>
@@ -128,7 +128,7 @@ export default function AddUserFullPage() {
                                     value={formData.email}
                                     onChange={handleChange}
                                     placeholder="staff@saaf.ai"
-                                    className="w-full px-5 py-3.5 rounded-xl border border-slate-100 bg-[#F8FAFB] text-sm font-bold text-slate-700 outline-none focus:ring-4 focus:ring-cyan-50 focus:border-[#58BECF] transition-all"
+                                    className="w-full px-5 py-3.5 rounded-xl border border-slate-100 dark:border-border bg-white dark:bg-background text-sm font-bold text-slate-700 dark:text-foreground outline-none focus:ring-4 focus:ring-cyan-50 dark:focus:ring-primary/20 focus:border-[#58BECF] dark:focus:border-primary transition-all"
                                 />
                             </div>
                             <div className="space-y-1.5 text-left">
@@ -139,7 +139,7 @@ export default function AddUserFullPage() {
                                     value={formData.phone}
                                     onChange={handleChange}
                                     placeholder="Mobile Number"
-                                    className="w-full px-5 py-3.5 rounded-xl border border-slate-100 bg-[#F8FAFB] text-sm font-bold text-slate-700 outline-none focus:ring-4 focus:ring-cyan-50 focus:border-[#58BECF] transition-all"
+                                    className="w-full px-5 py-3.5 rounded-xl border border-slate-100 dark:border-border bg-white dark:bg-background text-sm font-bold text-slate-700 dark:text-foreground outline-none focus:ring-4 focus:ring-cyan-50 dark:focus:ring-primary/20 focus:border-[#58BECF] dark:focus:border-primary transition-all"
                                     required
                                 />
                             </div>
@@ -158,7 +158,7 @@ export default function AddUserFullPage() {
                                 value={formData.password}
                                 onChange={handleChange}
                                 placeholder="••••••••"
-                                className="w-full px-5 py-3.5 rounded-xl border border-slate-100 bg-[#F8FAFB] text-sm font-bold text-slate-700 outline-none focus:ring-4 focus:ring-cyan-50 focus:border-[#58BECF] transition-all"
+                                className="w-full px-5 py-3.5 rounded-xl border border-slate-100 dark:border-border bg-white dark:bg-background text-sm font-bold text-slate-700 dark:text-foreground outline-none focus:ring-4 focus:ring-cyan-50 dark:focus:ring-primary/20 focus:border-[#58BECF] dark:focus:border-primary transition-all"
                                 required
                             />
                         </div>
@@ -196,8 +196,7 @@ export default function AddUserFullPage() {
                         </button>
                         <button
                             type="submit"
-                            style={{ background: 'linear-gradient(to right, #58BECF, #6D9CDC)' }}
-                            className="flex-[1.5] px-4 py-4 rounded-2xl text-white text-[11px] font-black uppercase tracking-widest shadow-lg shadow-cyan-500/20 hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2"
+                            className="btn-gradient flex-[1.5] px-4 py-4 rounded-2xl text-xs-standard uppercase tracking-widest active:scale-95 flex items-center justify-center gap-2"
                         >
                             <Check size={18} strokeWidth={3} /> Initialize Staff
                         </button>

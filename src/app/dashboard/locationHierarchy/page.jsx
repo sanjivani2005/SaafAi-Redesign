@@ -8,8 +8,8 @@ import { Search, Plus, SlidersHorizontal } from "lucide-react";
 export default function LocationHierarchyPage() {
     const [searchQuery, setSearchQuery] = useState("");
 
-    return (
-        <div className="min-h-screen bg-[#F8FAFB] pb-12 transition-colors duration-300">
+  return (
+    <div className="min-h-screen bg-white dark:bg-background pb-12 transition-colors duration-300">
             <div className="max-w-[1600px] mx-auto p-4 md:p-8 flex flex-col gap-6">
 
                 {/* 1. Header Section */}

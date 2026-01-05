@@ -48,8 +48,7 @@ export default function EditForm() {
 
                     <button
                         type="submit"
-                        style={{ background: 'linear-gradient(to right, #58BECF, #6D9CDC)' }}
-                        className="px-10 py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-cyan-500/20 hover:brightness-105 hover:shadow-cyan-500/40 transition-all active:scale-95"
+                        className="btn-gradient px-10 py-4 rounded-2xl text-xs-standard uppercase tracking-widest active:scale-95"
                     >
                         <Save size={14} className="inline mr-2" strokeWidth={3} />
                         Update Zone Details

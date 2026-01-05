@@ -61,46 +61,44 @@ export default function CleanerAssignmentsPage() {
   const pageItems = filtered.slice(startIndex, startIndex + PAGE_SIZE);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFB] py-8 px-8 text-left">
+    <div className="min-h-screen bg-white dark:bg-background py-8 px-8 text-left">
       <div className="max-w-7xl mx-auto space-y-8">
 
-        {/* 1. BRANDED HEADER SECTION (Updated to match Location Hierarchy style) */}
-        <div className="w-full bg-[#E6F7F9] rounded-[24px] p-4 flex flex-col md:flex-row items-center justify-between border border-[#D1F0F2] gap-4">
-          <div className="flex items-center gap-4">
-            {/* Icon Box */}
-            <div className="h-14 w-14 bg-white rounded-2xl shadow-sm flex items-center justify-center border border-white/50">
-              <Users size={24} className="text-[#007C85]" />
-            </div>
-            {/* Title Group */}
-            <div className="text-left">
-              <h1 className="text-[#007C85] font-black text-xl uppercase tracking-tight leading-none">
-                Cleaner Assignments
-              </h1>
-              <div className="flex items-center gap-1.5 mt-1.5">
-                <Activity size={12} className="text-[#007C85]/60" />
-                <p className="text-[10px] font-bold text-[#007C85]/60 uppercase tracking-widest">
+        {/* 1. STANDARDIZED PAGE HEADER - Using same class as all other headers */}
+        <div className="page-header">
+          <div className="page-header-content">
+            {/* Title Section */}
+            <div className="page-header-title-section">
+              <div className="page-header-icon">
+                <Users className="h-6 w-6 text-primary-light" strokeWidth={2.5} />
+              </div>
+              <div className="text-left">
+                <h1 className="page-header-title">
+                  Cleaner Assignments
+                </h1>
+                <p className="page-header-subtitle">
+                  <Activity size={12} />
                   System Personnel Mapping Registry
                 </p>
               </div>
             </div>
-          </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-3">
-            <button 
-              type="button"
-              className="bg-white px-6 py-3 rounded-xl shadow-sm text-[#007C85] text-[10px] font-black uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center gap-2 border border-white"
-            >
-              <LayoutList size={14} /> Show Assignments
-            </button>
-            
-            <Link
-              href="/dashboard/cleaner-assignments/add"
-              style={{ background: 'linear-gradient(to right, #58BECF, #6D9CDC)' }}
-              className="px-6 py-3 rounded-xl text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-cyan-500/20 hover:brightness-105 active:scale-95 transition-all flex items-center gap-2"
-            >
-              <Plus size={16} strokeWidth={3} /> Add Cleaner
-            </Link>
+            {/* Action Buttons */}
+            <div className="page-header-actions">
+              <button 
+                type="button"
+                className="btn btn-secondary flex items-center gap-2 px-5 py-2.5 text-xs-standard uppercase tracking-widest active:scale-95"
+              >
+                <LayoutList size={14} /> Show Assignments
+              </button>
+              
+              <Link
+                href="/dashboard/cleaner-assignments/add"
+                className="btn btn-gradient flex items-center gap-2 px-6 py-2.5 text-xs-standard uppercase tracking-widest active:scale-95"
+              >
+                <Plus size={16} strokeWidth={3} /> Add Cleaner
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -150,98 +148,106 @@ export default function CleanerAssignmentsPage() {
           </div>
         </div>
 
-        {/* 4. Main Data Table */}
-        <div className="bg-white rounded-[24px] border border-slate-100 shadow-xl shadow-slate-200/20 overflow-hidden">
+        {/* 4. Main Data Table - Using standardized table classes */}
+        <div className="table-container">
           <div className="overflow-x-auto">
-            <table className="min-w-full border-separate border-spacing-0">
-              <thead>
-                <tr className="bg-[#E0F7FA]">
-                  <th className="px-6 py-5 text-[10px] font-bold uppercase tracking-wider text-[#00838F] border-b border-cyan-100">
+            <table className="table min-w-full">
+              <thead className="table-header">
+                <tr>
+                  <th>
                     <div className="flex items-center gap-2"><Users size={14} strokeWidth={2.5} /> Cleaner</div>
                   </th>
-                  <th className="px-6 py-5 text-[10px] font-bold uppercase tracking-wider text-[#00838F] border-b border-cyan-100">
+                  <th>
                     <div className="flex items-center gap-2"><MapPin size={14} strokeWidth={2.5} /> Location</div>
                   </th>
-                  <th className="px-6 py-5 text-[10px] font-bold uppercase tracking-wider text-[#00838F] border-b border-cyan-100">
+                  <th>
                     <div className="flex items-center gap-2"><Shield size={14} strokeWidth={2.5} /> Role</div>
                   </th>
-                  <th className="px-6 py-5 text-[10px] font-bold uppercase tracking-wider text-[#00838F] border-b border-cyan-100">
+                  <th>
                     <div className="flex items-center gap-2"><Activity size={14} strokeWidth={2.5} /> Status</div>
                   </th>
-                  <th className="px-6 py-5 text-[10px] font-bold uppercase tracking-wider text-[#00838F] border-b border-cyan-100">
+                  <th>
                     <div className="flex items-center gap-2"><LayoutList size={14} strokeWidth={2.5} /> Assigned On</div>
                   </th>
-                  <th className="px-8 py-5 text-right text-[10px] font-bold uppercase tracking-wider text-[#00838F] border-b border-cyan-100">
+                  <th className="table-cell-right">
                     <div className="flex items-center justify-end gap-2"><Settings size={14} strokeWidth={2.5} /> Action</div>
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
-                {pageItems.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#F4FBFC]/60 transition-colors">
-                    <td className="px-6 py-5">
-                      <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-full bg-white border border-cyan-100 text-[#00838F] flex items-center justify-center font-bold text-[11px] shadow-sm">
-                          {item.cleanerName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
-                        </div>
-                        <div className="text-left">
-                          <p className="text-sm font-semibold text-slate-700 leading-none mb-1">{item.cleanerName}</p>
-                          <p className="text-[10px] font-medium text-slate-400">{item.cleanerEmail}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-5">
-                      <p className="text-sm font-semibold text-[#007C85] hover:text-[#58BECF] transition-colors cursor-pointer">
-                        {item.locationName}
-                      </p>
-                    </td>
-                    <td className="px-6 py-5">
-                      <span className={`px-2.5 py-1 rounded-lg text-[9px] font-bold uppercase tracking-widest border ${item.role === 'Supervisor' ? 'bg-blue-50 border-blue-100 text-blue-500' : 'bg-teal-50 border-teal-100 text-teal-600'}`}>
-                        {item.role}
-                      </span>
-                    </td>
-                    <td className="px-6 py-5">
-                      <span className={`px-2.5 py-1 rounded-lg text-[9px] font-bold uppercase tracking-widest border ${item.status === 'Assigned' ? 'bg-emerald-50 border-emerald-100 text-emerald-600' : 'bg-rose-50 border-rose-100 text-rose-400'}`}>
-                        {item.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-5 text-sm font-medium text-slate-400">
-                      {item.assignedOn}
-                    </td>
-                    <td className="px-8 py-5 text-right">
-                      <div className="flex justify-end">
-                        <button
-                          onClick={() => handleDelete(item.id)}
-                          className="p-2 text-slate-300 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
-                          title="Delete Assignment"
-                        >
-                          <Trash2 size={18} strokeWidth={2} />
-                        </button>
-                      </div>
+              <tbody className="table-body">
+                {pageItems.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="table-cell py-10 text-center">
+                      <p className="text-sm font-medium">No assignments found for current filters.</p>
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  pageItems.map((item) => (
+                    <tr key={item.id} className="table-row">
+                      <td className="table-cell">
+                        <div className="flex items-center gap-3">
+                          <div className="h-9 w-9 rounded-full bg-white dark:bg-card border border-cyan-100 dark:border-border text-[#00838F] dark:text-primary-light flex items-center justify-center font-bold text-[11px] shadow-sm">
+                            {item.cleanerName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
+                          </div>
+                          <div className="text-left">
+                            <p className="leading-none mb-1">{item.cleanerName}</p>
+                            <p className="text-[10px] text-muted-foreground">{item.cleanerEmail}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="table-cell">
+                        <p className="text-primary-dark dark:text-primary-light hover:text-primary-medium dark:hover:text-primary transition-colors cursor-pointer">
+                          {item.locationName}
+                        </p>
+                      </td>
+                      <td className="table-cell">
+                        <span className={`badge-role ${item.role.toLowerCase()}`}>
+                          {item.role}
+                        </span>
+                      </td>
+                      <td className="table-cell">
+                        <span className={`badge-status ${item.status === 'Assigned' ? 'assigned' : 'unassigned'}`}>
+                          {item.status}
+                        </span>
+                      </td>
+                      <td className="table-cell text-muted">
+                        {item.assignedOn}
+                      </td>
+                      <td className="table-cell table-cell-right">
+                        <div className="flex justify-end">
+                          <button
+                            onClick={() => handleDelete(item.id)}
+                            className="btn-icon text-accent-red hover:bg-accent-red hover:text-white"
+                            title="Delete Assignment"
+                          >
+                            <Trash2 size={18} strokeWidth={2} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>
 
           {/* Footer Navigation */}
-          <div className="bg-[#F8FAFB]/80 px-8 py-4 border-t border-slate-100 flex items-center justify-between">
-            <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">
-              Showing <span className="text-slate-600">{startIndex + 1}-{Math.min(startIndex + PAGE_SIZE, filtered.length)}</span> of {filtered.length} entries
+          <div className="table-footer">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted">
+              Showing <span className="text-foreground">{startIndex + 1}-{Math.min(startIndex + PAGE_SIZE, filtered.length)}</span> of {filtered.length} entries
             </p>
             <div className="flex gap-2">
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="p-2 bg-white border border-slate-200 rounded-lg text-slate-400 hover:text-[#58BECF] disabled:opacity-30 shadow-sm"
+                className="btn-icon disabled:opacity-30"
               >
                 <ChevronLeft size={16} strokeWidth={3} />
               </button>
               <button
                 onClick={() => setPage(p => p + 1)}
                 disabled={startIndex + PAGE_SIZE >= filtered.length}
-                className="p-2 bg-white border border-slate-200 rounded-lg text-slate-400 hover:text-[#58BECF] disabled:opacity-30 shadow-sm"
+                className="btn-icon disabled:opacity-30"
               >
                 <ChevronRight size={16} strokeWidth={3} />
               </button>

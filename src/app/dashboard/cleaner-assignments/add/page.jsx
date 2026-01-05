@@ -22,7 +22,7 @@ export default function CreateAssignmentsPage() {
   const handleBack = () => router.back();
 
   return (
-    <div className="min-h-screen bg-[#F8FAFB] w-full pt-8 pb-12 px-6 flex flex-col items-center relative overflow-hidden">
+    <div className="min-h-screen bg-white dark:bg-background w-full pt-8 pb-12 px-6 flex flex-col items-center relative overflow-hidden">
 
       {/* Background Decorative Blur */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-[#E6F7F9] rounded-full blur-3xl opacity-50 -mr-20 -mt-20 pointer-events-none" />
@@ -58,7 +58,7 @@ export default function CreateAssignmentsPage() {
         <form className="p-8 space-y-6">
 
           {/* Mode Toggle Box (Compact) */}
-          <div className="bg-[#F8FAFB] border border-slate-50 rounded-2xl p-4 flex items-center justify-between">
+          <div className="bg-white dark:bg-background border border-slate-50 dark:border-border rounded-2xl p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-lg bg-white flex items-center justify-center shadow-sm">
                 <ShieldCheck className="text-[#58BECF]" size={18} />
@@ -111,7 +111,7 @@ export default function CreateAssignmentsPage() {
                   type="text"
                   readOnly
                   placeholder="Choose personnel..."
-                  className="w-full px-5 py-3 rounded-xl border border-slate-100 bg-[#F8FAFB] text-xs font-bold text-slate-700 outline-none focus:border-[#58BECF] transition-all cursor-pointer"
+                  className="w-full px-5 py-3 rounded-xl border border-slate-100 dark:border-border bg-white dark:bg-background text-xs font-bold text-slate-700 dark:text-foreground outline-none focus:border-[#58BECF] dark:focus:border-primary transition-all cursor-pointer"
                 />
                 <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 group-hover:text-[#58BECF]" size={16} />
               </div>
@@ -124,7 +124,7 @@ export default function CreateAssignmentsPage() {
                   type="text"
                   readOnly
                   placeholder="Choose facilities..."
-                  className="w-full px-5 py-3 rounded-xl border border-slate-100 bg-[#F8FAFB] text-xs font-bold text-slate-700 outline-none focus:border-[#58BECF] transition-all cursor-pointer"
+                  className="w-full px-5 py-3 rounded-xl border border-slate-100 dark:border-border bg-white dark:bg-background text-xs font-bold text-slate-700 dark:text-foreground outline-none focus:border-[#58BECF] dark:focus:border-primary transition-all cursor-pointer"
                 />
                 <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 group-hover:text-[#58BECF]" size={16} />
               </div>
@@ -135,8 +135,7 @@ export default function CreateAssignmentsPage() {
           <div className="pt-4 border-t border-slate-50">
             <button
               type="submit"
-              style={{ background: 'linear-gradient(to right, #58BECF, #6D9CDC)' }}
-              className="w-full py-4 rounded-2xl text-white text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-cyan-500/20 hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="btn-gradient w-full py-4 rounded-2xl text-xs-standard uppercase tracking-widest active:scale-95 flex items-center justify-center gap-2"
             >
               <Check size={16} strokeWidth={3} /> Initialize Assignments
             </button>

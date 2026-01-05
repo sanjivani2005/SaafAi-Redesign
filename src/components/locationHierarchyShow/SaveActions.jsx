@@ -53,7 +53,7 @@ export default function SaveActions() {
                             </button>
 
                             {/* USING YOUR .btn-gradient CLASS FROM CSS */}
-                            <button className="btn-gradient flex items-center gap-1.5 px-5 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest shadow-md active:scale-95">
+                            <button className="btn btn-gradient flex items-center gap-1.5 px-5 py-2 text-[9px] font-black uppercase tracking-widest shadow-md active:scale-95">
                                 <CheckCircle2 size={12} strokeWidth={2.5} />
                                 Save
                             </button>

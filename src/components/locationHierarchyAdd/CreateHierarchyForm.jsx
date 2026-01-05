@@ -85,8 +85,7 @@ export default function CreateHierarchyForm() {
 
                     {/* Submit - Branded Gradient */}
                     <button
-                        style={{ background: 'linear-gradient(to right, #58BECF, #6D9CDC)' }}
-                        className="flex-[1.5] flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-[10px] font-black text-white uppercase tracking-[0.2em] shadow-lg shadow-cyan-500/20 hover:brightness-105 transition-all active:scale-95"
+                        className="btn-gradient flex-[1.5] flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-xs-standard uppercase tracking-widest active:scale-95"
                     >
                         <Check size={16} strokeWidth={3} />
                         Create Zone Details

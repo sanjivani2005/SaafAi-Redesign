@@ -37,7 +37,7 @@ export default function ProfilePage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#F8FAFB] pb-12 transition-colors duration-300">
+        <div className="min-h-screen bg-white dark:bg-background pb-12 transition-colors duration-300">
             <div className="max-w-[1200px] mx-auto p-4 md:p-8 space-y-6">
 
                 {/* 1. IDENTITY HEADER CARD */}
@@ -85,7 +85,7 @@ export default function ProfilePage() {
                         <h3 className="text-[10px] font-black text-slate-300 uppercase tracking-[0.3em] mb-6">Contact Registry</h3>
                         <div className="space-y-6">
                             <div className="flex items-start gap-4">
-                                <div className="p-2.5 bg-[#F8FAFB] rounded-xl text-[#58BECF]"><Mail size={18} /></div>
+                                <div className="p-2.5 bg-white dark:bg-card rounded-xl text-[#58BECF] dark:text-primary-light border border-border"><Mail size={18} /></div>
                                 <div>
                                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Email Address</p>
                                     <p className="text-sm font-bold text-slate-700">{userData.email}</p>

@@ -7,8 +7,8 @@ import {
 } from "@/components/locationHierarchyAdd";
 
 export default function AddHierarchyPage() {
-    return (
-        <div className="min-h-screen bg-[#F8FAFB] pb-12 transition-all duration-300">
+  return (
+    <div className="min-h-screen bg-white dark:bg-background pb-12 transition-all duration-300">
             <div className="max-w-[1600px] mx-auto p-4 md:p-8 flex flex-col gap-8">
 
                 {/* 1. Header Section - Acts as a floating white command bar */}

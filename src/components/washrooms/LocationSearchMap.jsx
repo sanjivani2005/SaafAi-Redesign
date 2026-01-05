@@ -15,9 +15,12 @@ export default function LocationSearchMap({ onLocationChange }) {
     const [lat, setLat] = useState(21.1458);
     const [lng, setLng] = useState(79.0882);
 
+    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+    
     const { isLoaded, loadError } = useJsApiLoader({
-        googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
+        googleMapsApiKey: apiKey || '',
         libraries,
+        id: 'google-map-script-places',
     });
 
     // Notify parent component whenever lat/lng changes
@@ -43,19 +46,46 @@ export default function LocationSearchMap({ onLocationChange }) {
         setLng(newLng);
     };
 
-    if (loadError) {
+    // Handle missing API key
+    if (!apiKey) {
         return (
-            <div className="bg-red-50 border border-red-200 rounded-[var(--radius)] p-6 text-red-600 flex items-center gap-3">
-                <span className="font-medium">Failed to load Google Maps. Please check your API key.</span>
+            <div className="bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-[var(--radius)] p-6">
+                <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+                    <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
+                        Google Maps API key is required. Please add <code className="bg-yellow-100 dark:bg-yellow-900 px-2 py-1 rounded">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> to your <code className="bg-yellow-100 dark:bg-yellow-900 px-2 py-1 rounded">.env.local</code> file.
+                    </p>
+                </div>
             </div>
         );
     }
 
+    // Handle API load errors
+    if (loadError) {
+        return (
+            <div className="bg-[hsl(var(--card))] border border-red-200 dark:border-red-800 rounded-[var(--radius)] p-6">
+                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+                    <p className="text-sm font-medium text-red-800 dark:text-red-200 mb-2">
+                        Failed to load Google Maps API
+                    </p>
+                    <p className="text-xs text-red-600 dark:text-red-300">
+                        {loadError.message || 'Please check your API key configuration and ensure Maps JavaScript API is enabled.'}
+                    </p>
+                </div>
+            </div>
+        );
+    }
+
+    // Loading state
     if (!isLoaded) {
         return (
             <div className="bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-[var(--radius)] p-6 space-y-4">
                 <div className="h-6 w-32 animate-pulse rounded bg-[hsl(var(--muted))]" />
-                <div className="h-64 w-full animate-pulse rounded-xl bg-[hsl(var(--muted))]" />
+                <div className="h-64 w-full animate-pulse rounded-xl bg-[hsl(var(--muted))] flex items-center justify-center">
+                    <div className="text-center">
+                        <div className="h-8 w-8 border-4 border-primary-light/20 border-t-primary-dark dark:border-t-primary-light rounded-full animate-spin mx-auto mb-2"></div>
+                        <p className="text-xs font-medium text-muted-foreground">Loading map...</p>
+                    </div>
+                </div>
             </div>
         );
     }

@@ -4,16 +4,17 @@ import { useState } from "react";
 import StatusBadge from "./StatusBadge";
 import ActionMenu from "./ActionMenu";
 import Link from "next/link";
-import { MapPin, Star, User } from "lucide-react";
-import AssignedCleanersModal from "./AssignedCleanersModal"; // You'll create this component below
+import { MapPin, Star } from "lucide-react";
+import AssignedCleanersModal from "./AssignedCleanersModal";
 
 export default function WashroomRow({ washroom, index }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     if (!washroom) return null;
 
+    // FIXED: Corrected the template literal and URL format
     const mapUrl = washroom.latitude && washroom.longitude
-        ? `https://www.google.com/maps?q=${washroom.latitude},${washroom.longitude}`
+        ? `https://www.google.com/maps/search/?api=1&query=${washroom.latitude},${washroom.longitude}`
         : "#";
 
     // Data Mapping logic for Cleaners
@@ -23,73 +24,74 @@ export default function WashroomRow({ washroom, index }) {
 
     return (
         <>
-            <tr className="border-b border-[hsl(var(--border))] hover:bg-[#F4FBFC] transition-colors group">
-                <td className="p-4 text-center text-xs font-bold text-[hsl(var(--muted-foreground))]">
+            <tr className="table-row group border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                <td className="table-cell table-cell-center font-mono text-slate-400 text-xs">
                     {String(index + 1).padStart(2, '0')}
                 </td>
 
-                <td className="p-4 font-bold">
+                <td className="table-cell">
                     <Link
                         href={`/dashboard/washrooms/${washroom.id}`}
-                        className="text-[hsl(var(--primary-dark))] hover:text-[hsl(var(--primary))] transition-colors"
+                        className="font-bold text-primary-dark hover:text-primary-light transition-colors"
                     >
                         {washroom.name}
                     </Link>
                 </td>
 
-                <td className="p-4 text-sm font-medium text-[hsl(var(--foreground))]">
-                    {washroom.location_types?.name || "N/A"}
+                <td className="table-cell">
+                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-tight">
+                        {washroom.location_types?.name || "N/A"}
+                    </span>
                 </td>
 
-                <td className="p-4">
-                    <span className="current-score-badge">
+                <td className="table-cell">
+                    <span className="badge-score">
                         {washroom.current_cleaning_score ?? washroom.average_cleaning_score ?? "-"}
                     </span>
                 </td>
 
-                <td className="p-4">
-                    <div className="flex items-center gap-1.5 text-sm font-bold text-amber-500">
+                <td className="table-cell">
+                    <div className="flex items-center gap-1.5 text-accent-gold">
                         <Star className="w-3.5 h-3.5 fill-current" />
-                        <span>{washroom.averageRating ? washroom.averageRating.toFixed(1) : "0.0"}</span>
+                        <span className="font-bold text-xs">{washroom.averageRating ? washroom.averageRating.toFixed(1) : "0.0"}</span>
                     </div>
                 </td>
 
-                {/* UPDATED CLEANER COLUMN */}
-                <td className="p-4 text-sm font-semibold text-[hsl(var(--foreground))]">
+                {/* CLEANER COLUMN */}
+                <td className="table-cell">
                     <div className="flex items-center gap-2">
-                        <div className={`w-2 h-2 rounded-full ${assignments.length > 0 ? 'bg-emerald-500' : 'bg-slate-300'}`}></div>
-                        <span className="text-[hsl(var(--primary-dark))]">{primaryCleaner}</span>
+                        {/* Status Dot */}
+                        <div className={`w-1.5 h-1.5 rounded-full ${assignments.length > 0 ? 'bg-accent-green' : 'bg-slate-300'}`}></div>
+
+                        <span className="text-sm font-medium text-slate-700">{primaryCleaner}</span>
 
                         {extraCount > 0 && (
                             <button
                                 onClick={() => setIsModalOpen(true)}
-                                className="text-blue-600 hover:text-blue-800 text-xs font-bold transition-colors ml-1"
+                                className="bg-primary-soft text-primary-dark text-[10px] font-black px-2 py-0.5 rounded-full hover:bg-primary-light hover:text-white transition-all ml-1"
                             >
-                                +{extraCount} more
+                                +{extraCount} MORE
                             </button>
                         )}
                     </div>
                 </td>
 
-                <td className="p-4 text-sm text-[hsl(var(--muted-foreground))]">
+                <td className="table-cell text-xs font-medium text-slate-400">
                     {washroom.facility_companies?.name || "N/A"}
                 </td>
 
-
-                <td className="p-4">
-                    {/* If washroom.status is true -> "active" (Green)
-        If washroom.status is false -> "inactive" (Red)
-    */}
+                <td className="table-cell">
                     <StatusBadge status={washroom.status ? "active" : "inactive"} />
                 </td>
 
-                <td className="p-4 text-right">
+                <td className="table-cell table-cell-right">
                     <div className="flex items-center justify-end gap-2">
                         <a
                             href={mapUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-lg bg-white border border-[hsl(var(--border))] text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))] hover:text-white transition-all shadow-sm active:scale-95 group-hover:border-[hsl(var(--primary)/0.3)]"
+                            className="p-2 hover:bg-primary-soft rounded-lg text-slate-400 hover:text-primary-dark transition-all active:scale-90"
+                            title="View on Google Maps"
                         >
                             <MapPin className="w-4 h-4" />
                         </a>
@@ -98,7 +100,7 @@ export default function WashroomRow({ washroom, index }) {
                 </td>
             </tr>
 
-            {/* Modal for viewing all cleaners */}
+            {/* Modal - Because this component uses createPortal, it will render at <body> level */}
             {isModalOpen && (
                 <AssignedCleanersModal
                     cleaners={assignments}
